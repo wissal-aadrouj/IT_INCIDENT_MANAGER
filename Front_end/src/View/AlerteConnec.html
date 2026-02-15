@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>IT Manager - Alertes Connexion</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-user-shield"></i> <span>IT INCIDENT MANAGER</span>
+            </div>
+            <ul class="menu-list">
+                <li><a href="dashboardA.html"><i class="fas fa-chart-line"></i> Vue d'ensemble d'incidents</a></li>
+                <li><a href="GestionUsers.html"><i class="fas fa-users-cog"></i> Utilisateurs</a></li>
+                 <li><a href="AjoutIncident.html"><i class="fas fa-plus-circle"></i> Ajouter Incident</a></li>
+                <li class="active"><a href="#"><i class="fas fa-exclamation-triangle"></i> Alertes Connexion</a></li>
+                <li><a href="ModifierPass.html"><i class="fas fa-key"></i> Mot de passe</a></li>
+            </ul>
+            <button class="logout-btn" onclick="window.location.href='login.html'"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome">
+                    <h1>Alertes de Connexion ⚠️</h1>
+                    <p>Suivi des erreurs d'authentification et des messages de support.</p>
+                </div>
+            </header>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h2 style="color: #e74c3c;">Tentatives Suspectes</h2>
+                    <i class="fas fa-sync-alt rotate-animation" id="refreshAlerts" style="cursor:pointer; color:#00ffff;"></i>
+                </div>
+                <table class="incident-table">
+                    <thead>
+                        <tr>
+                            <th>ID </th>
+                            <th>Email</th>
+                            <th>Description</th>
+                            <th>Statut</th>
+                            <th>Date </th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alertsTableBody">
+                        
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../Controller/alertsConnection.js"></script>
+</body>
+</html>

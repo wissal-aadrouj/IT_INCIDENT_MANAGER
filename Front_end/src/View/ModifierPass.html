@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>IT Manager - Sécurité</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header"><i class="fas fa-shield-alt"></i> <span>IT INCIDENT MANAGER</span></div>
+            <ul class="menu-list">
+                
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Sécurité du compte</h1>
+                <div class="user-badge" id="userRoleBadge"></div>
+            </header>
+
+            <div class="glass-card form-card" style="max-width: 450px;">
+                <form id="passwordForm">
+                    <div class="input-group">
+                        <label>Ancien mot de passe</label>
+                        <input type="password" id="oldPass" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Nouveau mot de passe</label>
+                        <input type="password" id="newPass" placeholder="Minimum 6 caractères" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Confirmer le nouveau mot de passe</label>
+                        <input type="password" id="confirmPass" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submitBtn">Mettre à jour</button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="../Controller/ModifierPass.js"></script>
+</body>
+</html>

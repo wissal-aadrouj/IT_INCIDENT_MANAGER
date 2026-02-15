@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>IT Manager - Espace Technicien</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shield-alt"></i> <span>IT INCIDENT MANAGER</span>
+            </div>
+            <ul class="menu-list">
+                <li ><a href="dashboardT.html"><i class="fas fa-tasks"></i>Liste des incidents </a></li>
+                <li><a href="AjoutIncident.html"><i class="fas fa-plus-circle"></i> Déclarer Incident</a></li>
+                <li class="active"><a href="#"><i class="fas fa-history"></i> Historique des incidents clôturés</a></li>
+                <li><a href="incidentsDeclares.html"><i class="fas fa-list"></i> Liste incidents déclarés</a></li>
+                <li><a href="ModifierPass.html"><i class="fas fa-key"></i> Mot de passe</a></li>
+            </ul>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome">
+                    <h1>Incidents clôturés</h1>
+                    <p>Gestion globale des incidents du parc informatique.</p>
+                </div>
+                <div class="user-badge" id="userRoleBadge" style="background: #ffa500; color: #000;">TECHNICIEN</div>
+            </header>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h2>Votre Historique</h2>
+                    <i class="fas fa-sync-alt" id="refreshIcon"></i>
+                </div>
+                <div class="table-filters-container">
+                    <div class="filter-group">
+                    <label for="filterPriority"><i class="fas fa-exclamation-triangle"></i> Priorité</label>
+                        <select id="filterPriority" onchange="fetchAllIncidents()">
+                                  <option value="all">Toutes les priorités</option>
+                                  <option value="critique">Critique</option>
+                                  <option value="moyenne">Moyenne</option>
+                                  <option value="basse">Basse</option>
+                        </select>
+                   </div>
+    
+                 <div class="filter-group">
+                    <label for="filterCategory"><i class="fas fa-tags"></i> Catégorie</label>
+                      <select id="filterCategory" onchange="fetchAllIncidents()">
+                                <option value="all">Toutes les catégories</option>
+                                <option value="Réseau">Réseau</option>
+                                <option value="Logiciel">Logiciel</option>
+                                <option value="Matériel">Matériel</option>
+                                <option value="Sécurité">Sécurité</option>
+                       </select>
+                  </div>
+              </div>
+                <table class="incident-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Titre</th>
+                            <th>Client</th>
+                            <th>Priorité</th>
+                            <th>Catégorie</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                         </tr>
+                    </thead>
+                    <tbody id="incidentTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../Controller/HistoriqueIncidents.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Incident Manager - Support</title>
+    <link rel="stylesheet" href="../css/contact_Admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="support-card">
+        <div class="header">
+            <i class="fas fa-headset icon-main"></i>
+            <h1>Support Technique</h1>
+            <p>Impossible de vous connecter ? Envoyez un message à l'administrateur.</p>
+        </div>
+
+        <form id="contactForm">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="userEmail" placeholder="Votre adresse email de contact" required>
+            </div>
+
+            <div class="input-group select-group">
+                <i class="fas fa-tags"></i>
+                <select id="issueType" required>
+                    <option value="" disabled selected>Type de problème</option>
+                    <option value="MDPO">Mot de passe oublié</option>
+                    <option value="Problème technique">Problème technique</option>
+                    <option value="Autre">Autre</option>
+                </select>
+
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-comment-alt"></i>
+                <textarea id="description" rows="4" placeholder="Décrivez votre problème (ex: compte bloqué, identifiant oublié...)" required></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span>Envoyer la demande</span>
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+
+        <div id="statusMesg"></div>
+
+        <div class="footer">
+            <a href="login.html"><i class="fas fa-arrow-left"></i> Retour à la connexion</a>
+        </div>
+    </div>
+
+    <script src="../Controller/contact_Admin.js"></script>
+    
+</body>
+</html>

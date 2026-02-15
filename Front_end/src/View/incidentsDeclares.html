@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>IT Manager - Espace Technicien</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shield-alt"></i> <span>IT INCIDENT MANAGER</span>
+            </div>
+            <ul class="menu-list">
+                <li ><a href="dashboardT.html"><i class="fas fa-tasks"></i>Liste des incidents </a></li>
+                <li><a href="AjoutIncident.html"><i class="fas fa-plus-circle"></i> Déclarer Incident</a></li>
+                <li ><a href="historiqueIncidents.html"><i class="fas fa-history"></i> Historique des incidents clôturés</a></li>
+                <li class="active"><a href="#"><i class="fas fa-list"></i> Liste incidents déclarés</a></li>
+                <li><a href="ModifierPass.html"><i class="fas fa-key"></i> Mot de passe</a></li>
+            </ul>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome">
+                    <h1>Incidents déclarés</h1>
+                    <p>Gestion globale des incidents du parc informatique.</p>
+                </div>
+                <div class="user-badge" id="userRoleBadge" style="background: #ffa500; color: #000;">TECHNICIEN</div>
+            </header>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h2>Vos incidents</h2>
+                    <i class="fas fa-sync-alt" id="refreshIcon"></i>
+                </div>
+                
+                <div class="table-filters-container">
+                 <div class="filter-group">
+                      <label for="filterStatus"><i class="fas fa-tasks"></i> Statut</label>
+                      <select id="filterStatus" onchange="fetchAllIncidents()">
+                            <option value="all">Tous les statuts</option>
+                            <option value="en cours">En attente</option>
+                            <option value="assigné">Assigné</option>
+                            <option value="résolu">Résolu</option>
+                    </select>
+                  </div>
+              </div>
+                <table class="incident-table">
+                    <thead>
+                        <tr>
+                             <th>ID</th>
+                            <th>Titre</th>
+                            <th>Catégorie</th>
+                            <th>Priorité</th>
+                            <th>Description</th>
+                            <th>Statut</th>
+                            <th>Assigner à</th>
+                            <th>Date</th>
+                         </tr>
+                    </thead>
+                    <tbody id="incidentTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../Controller/incidentsDeclares.js"></script>
+</body>
+</html>

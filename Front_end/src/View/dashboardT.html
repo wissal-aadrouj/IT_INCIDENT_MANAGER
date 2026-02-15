@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>IT Manager - Espace Technicien</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shield-alt"></i> <span>IT INCIDENT MANAGER</span>
+            </div>
+            <ul class="menu-list">
+                <li class="active"><a href="#"><i class="fas fa-tasks"></i>Liste des incidents </a></li>
+                <li><a href="AjoutIncident.html"><i class="fas fa-plus-circle"></i> Déclarer Incident</a></li>
+                <li><a href="HistoriqueIncidents.html"><i class="fas fa-history"></i> Historique des incidents clôturés</a></li>
+                <li><a href="incidentsDeclares.html"><i class="fas fa-list"></i> Liste incidents déclarés</a></li>
+                <li><a href="ModifierPass.html"><i class="fas fa-key"></i> Mot de passe</a></li>
+            </ul>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome">
+                    <h1>Bonjour, <span id="userNameDisplay">...</span> 🛠️</h1>
+                    <p>Gestion globale des incidents du parc informatique.</p>
+                </div>
+                <div class="user-badge" id="userRoleBadge" style="background: #ffa500; color: #000;">TECHNICIEN</div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-list-ul icon-total"></i> <div>
+                        <h3>A traiter</h3>
+                        <p id="Atraiter" class="count-number">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-user-clock icon-pending"></i> <div>
+                        <h3>Mes Assignations</h3>
+                        <p id="Assignations" class="count-number">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-double icon-solved"></i> <div>
+                        <h3>Clôturés</h3>
+                        <p id="solvedCount" class="count-number">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h2>File d'attente des Incidents</h2>
+                    <i class="fas fa-sync-alt" id="refreshIcon"></i>
+                </div>
+                <div class="table-filters-container">
+                    <div class="filter-group">
+                    <label for="filterPriority"><i class="fas fa-exclamation-triangle"></i> Priorité</label>
+                        <select id="filterPriority" onchange="fetchAllIncidents()">
+                                  <option value="all">Toutes les priorités</option>
+                                  <option value="critique">Critique</option>
+                                  <option value="moyenne">Moyenne</option>
+                                  <option value="basse">Basse</option>
+                        </select>
+                   </div>
+    
+                 <div class="filter-group">
+                    <label for="filterCategory"><i class="fas fa-tags"></i> Catégorie</label>
+                      <select id="filterCategory" onchange="fetchAllIncidents()">
+                                <option value="all">Toutes les catégories</option>
+                                <option value="Réseau">Réseau</option>
+                                <option value="Logiciel">Logiciel</option>
+                                <option value="Matériel">Matériel</option>
+                                <option value="Sécurité">Sécurité</option>
+                       </select>
+                  </div>
+              </div>
+                <table class="incident-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Titre</th>
+                            <th>Client</th>
+                            <th>Priorité</th>
+                            <th>Catégorie</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                            <th>Action</th> </tr>
+                    </thead>
+                    <tbody id="incidentTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../Controller/dashboardT.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    /* L'image est centrée et couvre tout l'écran */
+    background: url('/Front_end/assets/Backgr.jpg') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* L'effet de vitre transparente */
+.glass-container {
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(15px); /* Floute l'image derrière le rectangle */
+    -webkit-backdrop-filter: blur(15px);
+    padding: 50px 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+h1 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #cccccc;
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+.input-field {
+    margin-bottom: 15px;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(240, 240, 240, 0.9);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* Style du bouton basé sur vos images (Turquoise/Cyan) */
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: #00ced1; /* Couleur Turquoise */
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background: #00b5b8;
+    box-shadow: 0 0 15px rgba(0, 206, 209, 0.5);
+}
+
+.forgot-pw {
+    display: block;
+    margin-top: 20px;
+    color: #00ced1;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.forgot-pw:hover {
+    text-decoration: underline;
+}
+.error-message {
+    color: #ff4d4d;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}

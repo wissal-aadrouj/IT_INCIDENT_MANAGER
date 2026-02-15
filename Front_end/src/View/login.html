@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - IT Incident Manager</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="glass-container">
+        <form class="login-box">
+            <h1>IT Incident Manager</h1>
+            <p class="subtitle">Connectez-vous à votre espace gestionnaire</p>
+
+            <div class="input-field">
+                <input id="identifiant" type="text" placeholder="Identifiant" required>
+            </div>
+
+            <div class="input-field">
+                <input id="password" type="password" placeholder="Mot de passe" required>
+            </div>
+            <div >
+                <p id="msg"></p>
+            </div>   
+
+            <button id="btn" type="submit" class="btn-submit">
+                <i class="fas fa-user"></i>
+                Se connecter
+                <i class="fas fa-lock"></i>
+            </button>
+
+            <a href="contact_Admin.html" class="forgot-pw">Problèmes de Connexion? Contactez admin</a>
+        </form>
+    </div>
+    <script src="../Controller/login.js"></script>
+</body>
+</html>
